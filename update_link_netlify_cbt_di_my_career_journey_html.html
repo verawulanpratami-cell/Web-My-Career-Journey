@@ -1,0 +1,1843 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Career Journey — Kelas Digital &amp; CBT BK Kelas XII SMA</title>
+
+  <!-- Google Fonts: Playfair Display, Dancing Script & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS — DREAMY PASTEL FLOATING-ISLAND FROSTED GLASS
+       ========================================================================= */
+    :root {
+      --glass-bg: rgba(255, 255, 255, 0.76);
+      --glass-border: rgba(255, 255, 255, 0.92);
+
+      --ink: #1e1b2e;
+      --ink-soft: #47415c;
+      --ink-muted: #6e6785;
+
+      --rose: #ec4899;
+      --rose-deep: #db2777;
+      --rose-soft: #fce7f3;
+      --lav: #7c3aed;
+      --lav-soft: #ede9fe;
+      --sky: #0284c7;
+      --sky-soft: #e0f2fe;
+      --mint: #059669;
+      --mint-soft: #d1fae5;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+
+      --shadow-glass: 0 14px 38px rgba(76, 58, 130, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      --shadow-float: 0 20px 48px rgba(76, 58, 130, 0.15);
+      --shadow-rose: 0 10px 24px rgba(236, 72, 153, 0.30);
+
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      min-height: 100vh;
+      line-height: 1.6;
+      overflow-x: hidden;
+      padding-bottom: 96px;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(252, 231, 243, 0.95), transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(219, 234, 254, 0.95), transparent 45%),
+        radial-gradient(circle at 50% 45%, rgba(237, 233, 254, 0.88), transparent 55%),
+        radial-gradient(circle at 82% 86%, rgba(252, 231, 243, 0.82), transparent 45%),
+        linear-gradient(160deg, #fdf2f8 0%, #f5f3ff 48%, #eff6ff 100%);
+      background-attachment: fixed;
+    }
+
+    .font-serif { font-family: 'Playfair Display', Georgia, serif; }
+    .font-script { font-family: 'Dancing Script', cursive; }
+
+    /* Ambient floating orbs */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .cloud-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(55px);
+      opacity: 0.65;
+      animation: driftOrb 14s ease-in-out infinite alternate;
+    }
+
+    .orb-1 { width: 380px; height: 380px; top: -90px; left: -80px; background: #fbcfe8; }
+    .orb-2 { width: 420px; height: 420px; top: 80px; right: -110px; background: #ddd6fe; animation-delay: -4s; }
+    .orb-3 { width: 340px; height: 340px; bottom: 60px; left: 20%; background: #fce7f3; animation-delay: -8s; }
+
+    @keyframes driftOrb {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(28px, 18px) scale(1.08); }
+    }
+
+    /* =========================================================================
+       2. GLASSMORPHISM & BUTTONS
+       ========================================================================= */
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1.5px solid var(--glass-border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-glass);
+    }
+
+    .sub-card {
+      background: rgba(255, 255, 255, 0.84);
+      border: 1.5px solid #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: 0 8px 22px rgba(76, 58, 130, 0.06);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 11px 20px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid transparent;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      white-space: nowrap;
+    }
+
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none !important; }
+
+    .btn-rose {
+      background: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
+      color: #ffffff;
+      box-shadow: var(--shadow-rose);
+    }
+
+    .btn-rose:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(219, 39, 119, 0.38);
+    }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.88);
+      color: var(--ink);
+      border-color: rgba(124, 58, 237, 0.16);
+      box-shadow: 0 4px 14px rgba(76, 58, 130, 0.06);
+    }
+
+    .btn-glass:hover:not(:disabled) {
+      background: #ffffff;
+      border-color: var(--rose);
+      color: var(--rose-deep);
+      transform: translateY(-2px);
+    }
+
+    .btn-sm { padding: 8px 15px; font-size: 0.78rem; }
+
+    .btn-status {
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--ink-soft);
+      border: 1.5px solid rgba(124, 58, 237, 0.22);
+      padding: 9px 16px;
+      font-size: 0.8rem;
+    }
+
+    .btn-status:hover { border-color: var(--rose); color: var(--rose-deep); }
+    .btn-status.is-done { background: var(--mint-soft); color: var(--mint); border-color: #6ee7b7; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+    }
+
+    /* =========================================================================
+       3. STICKY FLOATING FROSTED-GLASS HEADER
+       ========================================================================= */
+    .site-header {
+      position: sticky;
+      top: 12px;
+      z-index: 60;
+      max-width: 1260px;
+      width: calc(100% - 28px);
+      margin: 12px auto 0;
+    }
+
+    .header-bar {
+      background: rgba(255, 255, 255, 0.80);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1.5px solid rgba(255, 255, 255, 0.94);
+      border-radius: var(--radius-pill);
+      box-shadow: 0 10px 30px rgba(76, 58, 130, 0.10);
+      padding: 8px 12px 8px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .brand-sparkle {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fce7f3, #ede9fe);
+      border: 1.5px solid #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--rose-deep);
+    }
+
+    .brand-name {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.55rem;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--ink);
+    }
+
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+
+    .icon-circle-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(124, 58, 237, 0.16);
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--ink-soft);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .icon-circle-btn:hover { border-color: var(--rose); color: var(--rose-deep); }
+    .icon-circle-btn.is-playing {
+      background: linear-gradient(135deg, #ec4899, #db2777);
+      border-color: transparent;
+      color: #ffffff;
+    }
+
+    /* Mode Switcher Bar */
+    .mode-switcher {
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .mode-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .mode-tab {
+      border: 1.5px solid transparent;
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--ink-soft);
+      font-family: inherit;
+      font-size: 0.79rem;
+      font-weight: 700;
+      padding: 8px 15px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .mode-tab:hover { background: #ffffff; border-color: var(--rose); color: var(--rose-deep); }
+    .mode-tab.active {
+      background: linear-gradient(135deg, #ec4899, #db2777);
+      color: #ffffff;
+      box-shadow: var(--shadow-rose);
+    }
+
+    /* Slide-over Navigation Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      background: rgba(24, 18, 46, 0.45);
+      backdrop-filter: blur(4px);
+      display: none;
+    }
+    .drawer-backdrop.open { display: block; }
+
+    .nav-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(360px, 90vw);
+      height: 100vh;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(22px);
+      border-left: 1.5px solid #ffffff;
+      box-shadow: -16px 0 44px rgba(30, 27, 46, 0.18);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transform: translateX(100%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow-y: auto;
+    }
+    .nav-drawer.open { transform: translateX(0); }
+
+    .drawer-link {
+      width: 100%;
+      text-align: left;
+      background: #f9f7fe;
+      border: 1px solid rgba(124, 58, 237, 0.14);
+      border-radius: 14px;
+      padding: 11px 14px;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .drawer-link:hover { background: var(--rose-soft); color: var(--rose-deep); border-color: var(--rose); }
+
+    /* =========================================================================
+       4. MAIN LAYOUT & 3-COLUMN HERO
+       ========================================================================= */
+    .site-main {
+      max-width: 1260px;
+      width: calc(100% - 28px);
+      margin: 22px auto 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+    }
+
+    .hero-3col {
+      display: grid;
+      grid-template-columns: 315px 1fr 290px;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .hero-left-col, .hero-right-col { display: flex; flex-direction: column; gap: 14px; }
+
+    .hero-intro-card {
+      padding: 24px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+    }
+
+    .hero-headline {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.9rem;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+    .hero-headline .hl-rose { display: block; color: var(--rose-deep); }
+    .hero-headline .hl-script {
+      display: block;
+      font-family: 'Dancing Script', cursive;
+      font-size: 2rem;
+      color: var(--ink-soft);
+      margin-top: 2px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: var(--radius-pill);
+      background: rgba(124, 58, 237, 0.12);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(90deg, #ec4899, #8b5cf6);
+      transition: width 0.45s ease;
+    }
+
+    /* Center Island Map */
+    .island-stage {
+      position: relative;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      min-height: 510px;
+      border: 2px solid rgba(255, 255, 255, 0.94);
+      box-shadow: var(--shadow-float);
+      background: linear-gradient(180deg, #ffd6eb 0%, #ede9fe 52%, #fce7f3 100%);
+    }
+
+    .balloon-drift { animation: floatBalloon 5.2s ease-in-out infinite; }
+    @keyframes floatBalloon {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-12px); }
+    }
+
+    .map-pin {
+      position: absolute;
+      z-index: 5;
+      border: 1.5px solid #ffffff;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 14px 8px 8px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 12px 26px rgba(55, 42, 102, 0.16);
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .map-pin:hover { transform: translateY(-5px) scale(1.03); border-color: var(--rose); }
+
+    .pin-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ec4899, #db2777);
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .map-pin.is-done .pin-num { background: linear-gradient(135deg, #10b981, #059669); }
+
+    .pin-1 { top: 14%; left: 7%; }
+    .pin-2 { top: 32%; right: 7%; }
+    .pin-3 { bottom: 32%; left: 8%; }
+    .pin-4 { bottom: 13%; right: 8%; }
+
+    .widget-card { padding: 16px 18px; border-radius: var(--radius-lg); }
+    .widget-title {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--lav);
+      margin-bottom: 10px;
+    }
+
+    /* Music Player */
+    .music-top { display: flex; align-items: center; gap: 11px; margin-bottom: 10px; }
+    .album-art {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #f472b6, #a78bfa, #60a5fa);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .eq-bars { display: flex; align-items: flex-end; gap: 3px; height: 18px; }
+    .eq-bar { width: 3px; height: 5px; border-radius: 3px; background: var(--rose); }
+    .eq-bars.playing .eq-bar { animation: eqBounce 0.6s ease-in-out infinite alternate; }
+    @keyframes eqBounce { from { height: 4px; } to { height: 18px; } }
+
+    .music-ctrl-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .m-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(124, 58, 237, 0.16);
+      background: #ffffff;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 0.78rem;
+    }
+    .m-btn-play { width: 36px; height: 36px; background: linear-gradient(135deg, #ec4899, #db2777); color: #ffffff; border: none; }
+
+    /* =========================================================================
+       5. MATERI CARDS, LATIHAN SOAL, GAME, LMS & CBT
+       ========================================================================= */
+    .section-card { padding: 28px 30px; }
+    .section-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 14px; margin-bottom: 18px; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+    .badge-rose { padding: 4px 12px; border-radius: var(--radius-pill); background: var(--rose-soft); color: var(--rose-deep); font-size: 0.72rem; font-weight: 800; }
+    .badge-lav { padding: 4px 12px; border-radius: var(--radius-pill); background: var(--lav-soft); color: var(--lav); font-size: 0.72rem; font-weight: 700; }
+    .section-title { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(1.3rem, 2.4vw, 1.72rem); font-weight: 700; }
+    .section-sub { font-size: 0.85rem; color: var(--ink-muted); }
+
+    .video-card-link {
+      position: relative;
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 410px;
+      border-radius: 22px;
+      overflow: hidden;
+      text-decoration: none;
+      border: 2px solid #ffffff;
+      background: linear-gradient(135deg, #4c1d95 0%, #be185d 100%);
+      margin-bottom: 14px;
+    }
+    .video-thumb { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .video-overlay {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(180deg, rgba(22, 18, 38, 0.25) 0%, rgba(22, 18, 38, 0.38) 50%, rgba(22, 18, 38, 0.82) 100%);
+    }
+    .video-top-pill { align-self: flex-start; padding: 6px 14px; border-radius: var(--radius-pill); background: rgba(255, 255, 255, 0.94); color: var(--rose-deep); font-size: 0.72rem; font-weight: 800; }
+    .play-btn-glossy { width: 70px; height: 70px; border-radius: 50%; background: linear-gradient(135deg, #ec4899, #db2777); color: #ffffff; display: flex; align-items: center; justify-content: center; border: 3px solid rgba(255, 255, 255, 0.88); }
+    .video-bottom-info { width: 100%; text-align: left; color: #ffffff; }
+
+    .infografis-box { border-radius: 22px; overflow: hidden; border: 2px solid #ffffff; background: rgba(255, 255, 255, 0.75); margin-bottom: 14px; text-align: center; }
+    .infografis-img { width: 100%; max-height: 480px; object-fit: contain; display: block; margin: 0 auto; cursor: zoom-in; background: #ffffff; }
+    .infografis-fallback { display: none; padding: 40px 24px; text-decoration: none; color: var(--ink); background: linear-gradient(135deg, #fdf2f8 0%, #ede9fe 52%, #e0f2fe 100%); }
+
+    .summary-box { background: rgba(255, 255, 255, 0.78); border: 1px solid #ffffff; border-radius: 18px; padding: 16px 20px; }
+    .summary-box ul { list-style: none; display: flex; flex-direction: column; gap: 7px; font-size: 0.85rem; color: var(--ink-soft); }
+    .summary-box li { padding-left: 18px; position: relative; }
+    .summary-box li::before { content: "✦"; position: absolute; left: 0; color: var(--rose); font-weight: 800; }
+
+    /* Latihan Soal */
+    .quiz-option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 13px;
+      background: #ffffff;
+      border: 1.5px solid rgba(124, 58, 237, 0.14);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .quiz-option:hover { border-color: var(--rose); background: var(--rose-soft); }
+
+    /* Prerequisite Gate */
+    .prereq-card { background: rgba(255, 255, 255, 0.9); border: 1.5px solid #ffffff; border-radius: var(--radius-lg); padding: 20px 22px; }
+    .prereq-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; border-radius: 13px; background: #f9f7fe; border: 1px solid rgba(124, 58, 237, 0.12); font-size: 0.83rem; font-weight: 600; }
+    .prereq-row.done { background: var(--mint-soft); border-color: #6ee7b7; color: var(--mint); }
+
+    /* LMS Password Gate & Grid */
+    .gate-box { max-width: 460px; margin: 12px auto; text-align: center; padding: 28px 24px; }
+    .form-input { width: 100%; padding: 12px 15px; border-radius: 14px; border: 1.5px solid rgba(124, 58, 237, 0.24); background: #ffffff; font-family: inherit; font-size: 0.9rem; outline: none; }
+    .form-input:focus { border-color: var(--rose); box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.15); }
+
+    .lms-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 16px; }
+    .lms-tile { background: rgba(255, 255, 255, 0.88); border: 1.5px solid #ffffff; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+
+    /* TPACK Table */
+    .acc-trigger { width: 100%; background: transparent; border: none; display: flex; align-items: center; justify-content: space-between; cursor: pointer; text-align: left; font-family: inherit; color: var(--ink); }
+    .acc-content { display: none; margin-top: 16px; }
+    .acc-content.open { display: block; }
+    .tpack-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; min-width: 620px; background: rgba(255, 255, 255, 0.85); }
+    .tpack-table th, .tpack-table td { padding: 11px 13px; border: 1px solid rgba(124, 58, 237, 0.14); text-align: left; }
+    .tpack-table th { background: var(--lav-soft); font-weight: 800; }
+
+    /* Tutorial SEB */
+    .step-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 16px 0; }
+    .code-box { background: #1e1b2e; color: #f5d0fe; border-radius: 14px; padding: 14px; font-family: Consolas, monospace; font-size: 0.78rem; overflow-x: auto; white-space: pre-wrap; }
+
+    /* Footer & Floating Dock */
+    .site-footer { max-width: 1260px; width: calc(100% - 28px); margin: 0 auto 24px; padding: 24px 28px; }
+    .bottom-dock {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 55;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: var(--radius-pill);
+      background: rgba(30, 27, 46, 0.86);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 14px 36px rgba(24, 18, 46, 0.30);
+    }
+    .dock-item { text-decoration: none; color: rgba(255, 255, 255, 0.84); font-size: 0.72rem; font-weight: 600; padding: 7px 12px; border-radius: var(--radius-pill); display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; cursor: pointer; background: transparent; border: none; font-family: inherit; }
+    .dock-item:hover { background: rgba(255, 255, 255, 0.14); color: #ffffff; }
+    .dock-center-cta { width: 44px; height: 44px; padding: 0; border-radius: 50%; background: linear-gradient(135deg, #ec4899, #db2777); color: #ffffff; justify-content: center; font-size: 1.15rem; }
+
+    /* Overlay, Lightbox, Toast */
+    .overlay { position: fixed; inset: 0; z-index: 120; background: rgba(24, 18, 46, 0.72); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 16px; }
+    .overlay.open { display: flex; }
+    .lightbox-img { max-width: 92vw; max-height: 88vh; border-radius: 18px; }
+    .modal-panel { background: #ffffff; border-radius: 24px; padding: 24px; max-width: 420px; width: 100%; }
+    #toast-wrap { position: fixed; top: 82px; right: 18px; z-index: 130; display: flex; flex-direction: column; gap: 8px; max-width: 340px; pointer-events: none; }
+    .toast-msg { background: var(--ink); color: #ffffff; padding: 11px 16px; border-radius: 14px; font-size: 0.82rem; font-weight: 600; }
+
+    @media (max-width: 1080px) {
+      .hero-3col { grid-template-columns: 1fr; }
+      .island-stage { min-height: 390px; }
+      .lms-grid, .step-grid-3 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .section-card { padding: 20px; }
+      .bottom-dock { width: calc(100% - 20px); justify-content: space-around; padding: 6px 8px; }
+      .dock-item span.dock-lbl { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="cloud-orb orb-1"></div>
+    <div class="cloud-orb orb-2"></div>
+    <div class="cloud-orb orb-3"></div>
+  </div>
+
+  <div id="toast-wrap" aria-live="polite"></div>
+
+  <div id="lightbox-overlay" class="overlay" onclick="closeLightbox()">
+    <img id="lightbox-img" class="lightbox-img" src="" alt="Perbesar Infografis" />
+  </div>
+
+  <div id="modal-overlay" class="overlay">
+    <div id="modal-panel" class="modal-panel"></div>
+  </div>
+
+  <!-- Drawer Navigasi Cepat -->
+  <div id="drawer-backdrop" class="drawer-backdrop" onclick="closeNavDrawer()"></div>
+  <aside id="nav-drawer" class="nav-drawer" aria-label="Menu Navigasi Cepat">
+    <div style="display:flex;align-items:center;justify-content:space-between;">
+      <strong class="font-serif" style="font-size:1.15rem;">Navigasi Ruang</strong>
+      <button type="button" class="btn btn-glass btn-sm" onclick="closeNavDrawer()">✕</button>
+    </div>
+    <button type="button" class="drawer-link" onclick="switchMode('beranda'); closeNavDrawer();">🏠 Beranda (Peta Pulau) <span>→</span></button>
+    <button type="button" class="drawer-link" onclick="switchMode('materi'); closeNavDrawer();">📖 Materi 01–04 &amp; Latihan Soal <span>→</span></button>
+    <button type="button" class="drawer-link" onclick="switchMode('game'); closeNavDrawer();">🎮 Game Edukatif Career Mission <span>→</span></button>
+    <button type="button" class="drawer-link" onclick="switchMode('kelas-digital'); closeNavDrawer();">🔒 Kelas Digital (LMS) <span>→</span></button>
+    <button type="button" class="drawer-link" onclick="switchMode('cbt'); closeNavDrawer();">📝 CBT Career Guidance (SEB) <span>→</span></button>
+  </aside>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-bar">
+      <a href="#top-app" class="brand" onclick="switchMode('beranda')">
+        <span class="brand-sparkle">✦</span>
+        <span class="brand-name">My Career Journey</span>
+      </a>
+      <div class="header-actions">
+        <button type="button" id="btn-header-music" class="icon-circle-btn" onclick="toggleStudyMusic()" title="Musik Belajar">♪</button>
+        <button type="button" class="btn btn-rose btn-sm" onclick="switchMode('game')">Mainkan Game</button>
+        <button type="button" class="icon-circle-btn" onclick="openNavDrawer()" aria-label="Buka Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="site-main" id="top-app">
+    <!-- Mode Switcher -->
+    <div class="glass-card mode-switcher">
+      <div class="mode-tabs" role="tablist" aria-label="Mode Pembelajaran">
+        <button type="button" id="tab-beranda" class="mode-tab active" onclick="switchMode('beranda')">🏠 Beranda</button>
+        <button type="button" id="tab-materi" class="mode-tab" onclick="switchMode('materi')">📖 Materi</button>
+        <button type="button" id="tab-game" class="mode-tab" onclick="switchMode('game')">🎮 Game Edukatif</button>
+        <button type="button" id="tab-kelas-digital" class="mode-tab" onclick="switchMode('kelas-digital')">🔒 Kelas Digital</button>
+        <button type="button" id="tab-cbt" class="mode-tab" onclick="switchMode('cbt')">📝 CBT Career Guidance</button>
+      </div>
+      <div style="font-size:0.76rem;font-weight:700;color:var(--ink-muted);">
+        BK Kelas XII SMA &bull; Teori Donald Super
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         VIEW 1: BERANDA (3-KOLOM FLOATING ISLAND + WIDGETS + MUSIK)
+         ===================================================================== -->
+    <section id="view-beranda" class="hero-3col">
+      <div class="hero-left-col">
+        <div class="glass-card hero-intro-card">
+          <span class="badge" style="background:var(--rose-soft);color:var(--rose-deep);width:fit-content;">✦ Bimbingan &amp; Konseling • Kelas XII SMA</span>
+          <h1 class="hero-headline">
+            Kenali Dirimu,
+            <span class="hl-rose">rencanakan kariermu</span>
+            <span class="hl-script">dengan percaya diri.</span>
+          </h1>
+          <p style="font-size:0.83rem;color:var(--ink-muted);">
+            Media pembelajaran berbasis web tentang <strong>Eksplorasi &amp; Perencanaan Karier</strong> berdasarkan Teori Perkembangan Karier Donald Super.
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button type="button" class="btn btn-rose btn-sm" onclick="switchMode('materi')">Mulai Eksplorasi →</button>
+            <button type="button" class="btn btn-glass btn-sm" onclick="switchMode('kelas-digital')">Buka LMS</button>
+          </div>
+          <div class="sub-card" style="padding:12px 14px;">
+            <div style="display:flex;justify-content:space-between;font-size:0.75rem;font-weight:700;margin-bottom:6px;">
+              <span>Progres Belajar</span>
+              <span id="hero-prog-text" style="color:var(--rose-deep);">0 / 3 Materi Selesai</span>
+            </div>
+            <div class="progress-track">
+              <div id="hero-prog-bar" class="progress-fill" style="width:0%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card" style="padding:13px 16px;display:flex;align-items:center;gap:10px;font-size:0.78rem;font-weight:600;color:var(--ink-soft);">
+          <span>🌷</span>
+          <span>“Masa depan yang tepat berawal dari mengenal dirimu sendiri.”</span>
+        </div>
+      </div>
+
+      <!-- Kolom Tengah: Peta Pulau Interaktif -->
+      <div class="island-stage" aria-label="Peta Interaktif Pulau Eksplorasi Karier">
+        <svg viewBox="0 0 700 540" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+          <defs>
+            <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ffd6eb"/>
+              <stop offset="52%" stop-color="#ede9fe"/>
+              <stop offset="100%" stop-color="#fce7f3"/>
+            </linearGradient>
+            <linearGradient id="seaGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#f9a8d4" stop-opacity="0.65"/>
+              <stop offset="100%" stop-color="#f472b6" stop-opacity="0.48"/>
+            </linearGradient>
+            <linearGradient id="grassGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#fbcfe8"/>
+              <stop offset="100%" stop-color="#f472b6"/>
+            </linearGradient>
+            <linearGradient id="rockGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#f3d5e3"/>
+              <stop offset="100%" stop-color="#db2777"/>
+            </linearGradient>
+            <linearGradient id="balloonGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#f472b6"/>
+              <stop offset="50%" stop-color="#fdf2f8"/>
+              <stop offset="100%" stop-color="#db2777"/>
+            </linearGradient>
+          </defs>
+          <rect width="700" height="540" fill="url(#skyGrad)"/>
+          <path d="M35 122 Q80 82 135 104 Q182 76 226 114 Q256 126 234 148 L42 148 Q12 142 35 122Z" fill="#ffffff" opacity="0.82"/>
+          <path d="M446 92 Q495 56 552 80 Q602 60 648 96 Q674 110 652 130 L458 130 Q424 122 446 92Z" fill="#ffffff" opacity="0.78"/>
+          <path d="M120 465 Q235 426 355 450 Q465 420 580 456 L610 540 L90 540 Z" fill="url(#seaGrad)"/>
+          <g class="balloon-drift" transform="translate(532, 46)">
+            <ellipse cx="32" cy="36" rx="28" ry="34" fill="url(#balloonGrad)"/>
+            <path d="M32 2 C18 16 18 54 32 70 C46 54 46 16 32 2Z" fill="#ffffff" opacity="0.5"/>
+            <line x1="22" y1="68" x2="26" y2="82" stroke="#9d174d" stroke-width="1.5"/>
+            <line x1="42" y1="68" x2="38" y2="82" stroke="#9d174d" stroke-width="1.5"/>
+            <rect x="24" y="82" width="16" height="11" rx="3" fill="#ec4899"/>
+          </g>
+          <path d="M185 162 C315 162, 392 198, 480 236 C428 308, 290 308, 208 352 C300 408, 418 408, 508 446"
+            stroke="#ffffff" stroke-width="5" stroke-dasharray="10 10" stroke-linecap="round" opacity="0.95"/>
+          <g transform="translate(92, 126)">
+            <path d="M15 48 L158 48 L128 98 Q86 114 44 98 Z" fill="url(#rockGrad)"/>
+            <ellipse cx="86" cy="48" rx="75" ry="24" fill="url(#grassGrad)"/>
+            <rect x="64" y="16" width="44" height="30" rx="6" fill="#ffffff" opacity="0.96"/>
+            <polygon points="57,18 86,2 115,18" fill="#db2777" opacity="0.92"/>
+          </g>
+          <g transform="translate(414, 204)">
+            <path d="M18 44 L154 44 L126 90 Q86 104 46 90 Z" fill="url(#rockGrad)"/>
+            <ellipse cx="86" cy="44" rx="72" ry="22" fill="url(#grassGrad)"/>
+            <circle cx="62" cy="24" r="15" fill="#fbcfe8"/>
+            <circle cx="110" cy="22" r="17" fill="#f472b6"/>
+            <circle cx="86" cy="18" r="13" fill="#fce7f3"/>
+          </g>
+          <g transform="translate(110, 320)">
+            <path d="M18 44 L160 44 L130 92 Q89 106 48 92 Z" fill="url(#rockGrad)"/>
+            <ellipse cx="89" cy="44" rx="74" ry="22" fill="url(#grassGrad)"/>
+            <rect x="65" y="14" width="48" height="28" rx="8" fill="#db2777" opacity="0.88"/>
+            <polygon points="84,21 97,28 84,35" fill="#ffffff"/>
+          </g>
+          <g transform="translate(422, 404)">
+            <path d="M16 42 L158 42 L128 86 Q87 100 46 86 Z" fill="url(#rockGrad)"/>
+            <ellipse cx="87" cy="42" rx="74" ry="22" fill="url(#grassGrad)"/>
+            <polygon points="87,6 95,22 113,25 100,36 103,52 87,44 71,52 74,36 61,25 79,22" fill="#f9a8d4"/>
+          </g>
+        </svg>
+
+        <button type="button" id="pin-1" class="map-pin pin-1" onclick="switchMode('materi')">
+          <span class="pin-num" id="pin-num-1">01</span>
+          <span style="text-align:left;line-height:1.2;">
+            <strong style="font-size:0.78rem;display:block;">Teori Donald Super</strong>
+            <span style="font-size:0.67rem;color:var(--ink-muted);">Video Podcast</span>
+          </span>
+        </button>
+
+        <button type="button" id="pin-2" class="map-pin pin-2" onclick="switchMode('materi')">
+          <span class="pin-num" id="pin-num-2">02</span>
+          <span style="text-align:left;line-height:1.2;">
+            <strong style="font-size:0.78rem;display:block;">Konsep Diri</strong>
+            <span style="font-size:0.67rem;color:var(--ink-muted);">Infografis</span>
+          </span>
+        </button>
+
+        <button type="button" id="pin-3" class="map-pin pin-3" onclick="switchMode('materi')">
+          <span class="pin-num" id="pin-num-3">03</span>
+          <span style="text-align:left;line-height:1.2;">
+            <strong style="font-size:0.78rem;display:block;">Pilihan Karier</strong>
+            <span style="font-size:0.67rem;color:var(--ink-muted);">Video Animasi</span>
+          </span>
+        </button>
+
+        <button type="button" id="pin-4" class="map-pin pin-4" onclick="switchMode('game')">
+          <span class="pin-num" id="pin-num-4">04</span>
+          <span style="text-align:left;line-height:1.2;">
+            <strong style="font-size:0.78rem;display:block;">Kuis Interaktif</strong>
+            <span style="font-size:0.67rem;color:var(--ink-muted);">Game Edukatif</span>
+          </span>
+        </button>
+      </div>
+
+      <div class="hero-right-col">
+        <div class="glass-card widget-card">
+          <div class="widget-title">Rencana Belajar</div>
+          <div style="display:flex;flex-direction:column;gap:6px;font-size:0.78rem;font-weight:600;">
+            <div id="plan-1" class="prereq-row" style="padding:7px 10px;"><span>01. Video Podcast</span><button type="button" class="btn btn-glass btn-sm" onclick="toggleMateriDone(1)">Selesai</button></div>
+            <div id="plan-2" class="prereq-row" style="padding:7px 10px;"><span>02. Infografis</span><button type="button" class="btn btn-glass btn-sm" onclick="toggleMateriDone(2)">Selesai</button></div>
+            <div id="plan-3" class="prereq-row" style="padding:7px 10px;"><span>03. Video Animasi</span><button type="button" class="btn btn-glass btn-sm" onclick="toggleMateriDone(3)">Selesai</button></div>
+            <div id="plan-4" class="prereq-row" style="padding:7px 10px;"><span>04. Kuis Interaktif</span><button type="button" class="btn btn-rose btn-sm" onclick="switchMode('game')">Buka</button></div>
+          </div>
+        </div>
+
+        <div class="glass-card widget-card">
+          <div class="widget-title">Musik Belajar</div>
+          <div class="music-top">
+            <div class="album-art" aria-hidden="true">♪</div>
+            <div style="flex:1;min-width:0;">
+              <div id="music-track-name" style="font-size:0.8rem;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">1. Lofi Study Breeze</div>
+              <div id="music-track-status" style="font-size:0.7rem;color:var(--ink-muted);">Jeda &bull; Klik Play</div>
+            </div>
+            <div id="music-eq" class="eq-bars" aria-hidden="true">
+              <span class="eq-bar"></span>
+              <span class="eq-bar"></span>
+              <span class="eq-bar"></span>
+            </div>
+          </div>
+          <div class="music-ctrl-row">
+            <button type="button" class="m-btn" onclick="prevStudyTrack()" aria-label="Track sebelumnya">⏮</button>
+            <button type="button" id="music-play-btn" class="m-btn m-btn-play" onclick="toggleStudyMusic()" aria-label="Putar atau jeda musik">▶</button>
+            <button type="button" class="m-btn" onclick="nextStudyTrack()" aria-label="Track berikutnya">⏭</button>
+            <input type="range" min="0" max="1" step="0.05" value="0.6" oninput="setMusicVolume(this.value)" aria-label="Volume musik" style="width:78px;" />
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;flex-wrap:wrap;">
+            <span style="font-size:0.8rem;font-weight:700;color:var(--mint);">✓ Materi sudah ditandai dipelajari — siap lanjut ke Kelas Digital!</span>
+            <button type="button" class="btn btn-rose btn-sm" onclick="switchMode('kelas-digital')">Buka Kelas Digital →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         VIEW 2: MATERI 01–04, TPACK & LATIHAN SOAL
+         ===================================================================== -->
+    <div id="view-materi" style="display:none;flex-direction:column;gap:22px;">
+      <!-- Materi 01: Video Podcast Edukatif -->
+      <section class="glass-card section-card">
+        <div class="section-head">
+          <div>
+            <div class="badge-row">
+              <span class="badge-rose">01 • Fakta • Video Podcast Edukatif</span>
+              <span class="badge-lav">Donald E. Super &amp; Life-Span</span>
+            </div>
+            <h2 class="section-title">Pengenalan Tokoh Donald Super &amp; Teori Perkembangan Karier</h2>
+            <p class="section-sub">Simak podcast edukatif untuk mengenal tokoh Donald E. Super dan konsep dasar karier sepanjang hayat.</p>
+          </div>
+          <button type="button" id="btn-done-1" class="btn btn-status" onclick="toggleMateriDone(1)">Tandai Sudah Menonton</button>
+        </div>
+
+        <a href="https://youtu.be/yTQ5KyHWLis?si=_QpTt0uJbaF1HyqK"
+          target="_blank" rel="noopener noreferrer"
+          class="video-card-link"
+          onclick="notifyWatchReminder(1)">
+          <img class="video-thumb"
+            src="https://img.youtube.com/vi/yTQ5KyHWLis/hqdefault.jpg"
+            alt="Thumbnail Video Podcast Donald E. Super"
+            onerror="this.style.display='none';" />
+          <div class="video-overlay">
+            <span class="video-top-pill">▶ Tonton di YouTube</span>
+            <span class="play-btn-glossy" aria-hidden="true">▶</span>
+            <div class="video-bottom-info">
+              <div style="font-weight:800;font-size:1.05rem;">Podcast Edukatif: Teori Perkembangan Karier Donald Super</div>
+              <div style="font-size:0.82rem;opacity:0.9;">Klik untuk membuka video podcast di tab baru</div>
+            </div>
+          </div>
+        </a>
+
+        <div class="summary-box">
+          <ul>
+            <li>Memahami latar belakang tokoh <strong>Donald E. Super</strong> dalam konseling karier.</li>
+            <li>Mengenali alur perkembangan karier dari masa sekolah hingga dunia kerja.</li>
+            <li>Klik <strong>Tandai Sudah Menonton</strong> setelah selesai menyimak agar progres tercatat.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Materi 02: Infografis Konsep Diri -->
+      <section class="glass-card section-card">
+        <div class="section-head">
+          <div>
+            <div class="badge-row">
+              <span class="badge-rose">02 • Konsep • Infografis Interaktif</span>
+              <span class="badge-lav">Minat, Kemampuan, Nilai Diri &amp; Harapan</span>
+            </div>
+            <h2 class="section-title">Infografis Konsep Diri &amp; Tahap Eksplorasi</h2>
+            <p class="section-sub">Memahami komponen konsep diri serta aktivitas eksplorasi usia 15–24 tahun.</p>
+          </div>
+          <button type="button" id="btn-done-2" class="btn btn-status" onclick="toggleMateriDone(2)">Tandai Sudah Dipelajari</button>
+        </div>
+
+        <div class="infografis-box">
+          <img id="infografis-img"
+            src="https://drive.google.com/thumbnail?id=1JZXzzccAMXhrAxONb80uq_yznrv9zvM6&sz=w1200"
+            alt="Infografis Konsep Diri dan Tahap Eksplorasi Karier"
+            class="infografis-img"
+            onclick="openLightbox(this.src)"
+            onerror="showInfografisFallback()" />
+          <a id="infografis-fallback"
+            href="https://drive.google.com/file/d/1JZXzzccAMXhrAxONb80uq_yznrv9zvM6/view?usp=sharing"
+            target="_blank" rel="noopener noreferrer" class="infografis-fallback">
+            <strong>Buka Infografis di Google Drive ↗</strong>
+          </a>
+        </div>
+
+        <div class="summary-box" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+          <span style="font-size:0.84rem;color:var(--ink-soft);">Gunakan versi interaktif untuk klik tiap komponen konsep diri &amp; refleksi.</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <a href="infografis_interaktif_karier.html" target="_blank" rel="noopener noreferrer" class="btn btn-rose btn-sm">Buka Versi Interaktif ↗</a>
+            <a href="https://drive.google.com/file/d/1JZXzzccAMXhrAxONb80uq_yznrv9zvM6/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn-glass btn-sm">Drive ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Materi 03: Video Animasi Interaktif Lumi -->
+      <section class="glass-card section-card">
+        <div class="section-head">
+          <div>
+            <div class="badge-row">
+              <span class="badge-rose">03 • Prinsip • Video Interaktif Lumi</span>
+              <span class="badge-lav">Konsep Diri &amp; Pilihan Karier</span>
+            </div>
+            <h2 class="section-title">Video Animasi Interaktif: Kenali Dirimu, Tentukan Kariermu</h2>
+            <p class="section-sub">Simak video animasi interaktif untuk mengaitkan konsep diri dengan rencana karier.</p>
+          </div>
+          <button type="button" id="btn-done-3" class="btn btn-status" onclick="toggleMateriDone(3)">Tandai Sudah Menonton</button>
+        </div>
+
+        <div class="sub-card" style="padding:12px;margin-bottom:14px;">
+          <div style="position:relative;width:100%;padding-top:56.25%;border-radius:16px;overflow:hidden;background:#1e1b2e;">
+            <iframe src="https://app.lumi.education/run/7TPhMg"
+              title="Video Animasi Interaktif Lumi"
+              style="position:absolute;inset:0;width:100%;height:100%;border:0;"
+              allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <a href="https://app.lumi.education/run/7TPhMg" target="_blank" rel="noopener noreferrer" class="btn btn-rose btn-sm">Buka di Tab Baru ↗</a>
+          <a href="https://youtu.be/hyMF16-90iA" target="_blank" rel="noopener noreferrer" class="btn btn-glass btn-sm">Cadangan YouTube ↗</a>
+        </div>
+      </section>
+
+      <!-- Pemetaan TPACK -->
+      <section class="glass-card section-card">
+        <button type="button" class="acc-trigger" onclick="toggleTPACK()">
+          <div>
+            <span class="badge-lav" style="display:inline-block;margin-bottom:4px;">Referensi Guru &amp; Siswa</span>
+            <h2 class="section-title">Pemetaan Media TPACK (Materi 01–04)</h2>
+          </div>
+          <span id="tpack-sign" style="font-size:1.5rem;font-weight:800;color:var(--rose-deep);">+</span>
+        </button>
+        <div id="tpack-body" class="acc-content">
+          <div style="overflow-x:auto;">
+            <table class="tpack-table">
+              <thead>
+                <tr><th>No</th><th>Jenis Pengetahuan</th><th>Media / Aktivitas</th><th>Fokus Capaian</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>01</td><td>Fakta</td><td>Video Podcast YouTube</td><td>Tokoh Donald E. Super &amp; teori dasar</td></tr>
+                <tr><td>02</td><td>Konsep</td><td>Infografis Interaktif</td><td>Minat, kemampuan, nilai diri &amp; harapan</td></tr>
+                <tr><td>03</td><td>Prinsip</td><td>Video Interaktif Lumi</td><td>Hubungan konsep diri &amp; pilihan karier</td></tr>
+                <tr><td>04</td><td>Prosedural</td><td>Game Kuis Interaktif</td><td>Latihan penerapan eksplorasi karier</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Latihan Soal Interaktif -->
+      <section class="glass-card section-card">
+        <div class="section-head">
+          <div>
+            <span class="badge-rose" style="display:inline-block;margin-bottom:6px;">Latihan Mandiri</span>
+            <h2 class="section-title">Latihan Soal Eksplorasi Karier</h2>
+            <p class="section-sub">Uji pemahamanmu setelah mempelajari Materi 01–03.</p>
+          </div>
+          <span id="latihan-score-badge" class="badge-lav">Skor: Belum Dikirim</span>
+        </div>
+
+        <form id="form-latihan-materi" onsubmit="submitLatihanMateri(event)" style="display:flex;flex-direction:column;gap:14px;">
+          <div class="sub-card">
+            <div style="font-weight:700;font-size:0.88rem;margin-bottom:8px;">1. Siapakah tokoh yang mengembangkan teori perkembangan karier Life-Span &amp; Life-Space?</div>
+            <div style="display:flex;flex-direction:column;gap:6px;">
+              <label class="quiz-option"><input type="radio" name="q1" value="A" required /> A. John Holland</label>
+              <label class="quiz-option"><input type="radio" name="q1" value="B" /> B. Donald E. Super</label>
+              <label class="quiz-option"><input type="radio" name="q1" value="C" /> C. Carl Rogers</label>
+            </div>
+          </div>
+
+          <div class="sub-card">
+            <div style="font-weight:700;font-size:0.88rem;margin-bottom:8px;">2. Tahap eksplorasi karier umumnya berlangsung pada rentang usia ...</div>
+            <div style="display:flex;flex-direction:column;gap:6px;">
+              <label class="quiz-option"><input type="radio" name="q2" value="A" required /> A. 0–14 tahun</label>
+              <label class="quiz-option"><input type="radio" name="q2" value="B" /> B. 15–24 tahun</label>
+              <label class="quiz-option"><input type="radio" name="q2" value="C" /> C. 45–64 tahun</label>
+            </div>
+          </div>
+
+          <div class="sub-card">
+            <div style="font-weight:700;font-size:0.88rem;margin-bottom:8px;">3. Konsep Life-Space dalam teori Donald Super merujuk pada ...</div>
+            <div style="display:flex;flex-direction:column;gap:6px;">
+              <label class="quiz-option"><input type="radio" name="q3" value="A" required /> A. Berbagai peran kehidupan yang dijalankan seseorang</label>
+              <label class="quiz-option"><input type="radio" name="q3" value="B" /> B. Gaji awal pekerjaan pertama</label>
+              <label class="quiz-option"><input type="radio" name="q3" value="C" /> C. Jarak rumah ke sekolah</label>
+            </div>
+          </div>
+
+          <div class="sub-card">
+            <div style="font-weight:700;font-size:0.88rem;margin-bottom:8px;">4. Pilihan jurusan yang selaras dengan minat, kemampuan, dan nilai diri mencerminkan ...</div>
+            <div style="display:flex;flex-direction:column;gap:6px;">
+              <label class="quiz-option"><input type="radio" name="q4" value="A" required /> A. Konsep diri (self-concept)</label>
+              <label class="quiz-option"><input type="radio" name="q4" value="B" /> B. Tekanan teman sebaya</label>
+              <label class="quiz-option"><input type="radio" name="q4" value="C" /> C. Kebetulan semata</label>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button type="submit" class="btn btn-rose btn-sm">Kirim Jawaban Latihan</button>
+            <button type="button" class="btn btn-glass btn-sm" onclick="resetLatihanMateri()">Reset Latihan</button>
+          </div>
+        </form>
+
+        <div id="latihan-feedback" class="summary-box" style="display:none;margin-top:14px;"></div>
+      </section>
+    </div>
+
+    <!-- =====================================================================
+         VIEW 3: GAME EDUKATIF
+         ===================================================================== -->
+    <section id="view-game" class="glass-card section-card" style="display:none;">
+      <div class="section-head">
+        <div>
+          <span class="badge-rose" style="display:inline-block;margin-bottom:6px;">04 • Prosedural • Game Edukatif</span>
+          <h2 class="section-title">Career Mission — Eksplorasi Karier</h2>
+          <p class="section-sub">Tandai materi selesai terlebih dahulu untuk membuka akses Career Mission (atau gunakan tombol tandai cepat di bawah).</p>
+        </div>
+        <button type="button" class="btn btn-glass btn-sm" onclick="markAllMateriDone()">✓ Tandai Semua Materi Selesai</button>
+      </div>
+
+      <div class="prereq-card" style="margin-bottom:18px;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
+          <strong class="font-serif" style="font-size:1.1rem;">Checklist Materi Sebelum Bermain</strong>
+          <span id="game-status-chip" class="badge" style="background:var(--amber-soft);color:var(--amber);">0/3 Materi Dipelajari</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px;">
+          <div id="prereq-row-1" class="prereq-row"><span id="prereq-txt-1">○ Materi 01: Tokoh Donald Super</span><button type="button" class="btn btn-glass btn-sm" onclick="toggleMateriDone(1)">Tandai Sudah Dipelajari</button></div>
+          <div id="prereq-row-2" class="prereq-row"><span id="prereq-txt-2">○ Materi 02: Konsep Diri &amp; Eksplorasi</span><button type="button" class="btn btn-glass btn-sm" onclick="toggleMateriDone(2)">Tandai Sudah Dipelajari</button></div>
+          <div id="prereq-row-3" class="prereq-row"><span id="prereq-txt-3">○ Materi 03: Konsep Diri &amp; Pilihan Karier</span><button type="button" class="btn btn-glass btn-sm" onclick="toggleMateriDone(3)">Tandai Sudah Dipelajari</button></div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <a id="btn-game-launch" href="https://share.gemini.google/ywynpd6fUcpj" target="_blank" rel="noopener noreferrer"
+            class="btn btn-glass" aria-disabled="true" onclick="return handleQuizLaunchClick(event)">
+            🔒 Selesaikan Materi untuk Membuka Career Mission
+          </a>
+        </div>
+      </div>
+
+      <div class="lms-grid">
+        <div class="lms-tile">
+          <div>
+            <strong>Career Mission (Eksternal)</strong>
+            <p class="section-sub">Simulasi misi eksplorasi karier di tautan berbagi.</p>
+          </div>
+          <a id="tile-kuis-link" href="https://share.gemini.google/ywynpd6fUcpj" target="_blank" rel="noopener noreferrer"
+            class="btn btn-glass btn-sm" onclick="return handleQuizLaunchClick(event)">Terkunci (Selesaikan Materi)</a>
+        </div>
+        <div class="lms-tile">
+          <div>
+            <strong>Kelas Digital (LMS)</strong>
+            <p class="section-sub">Akses diskusi, proyek 8 poin, latihan soal &amp; rekap.</p>
+          </div>
+          <button type="button" class="btn btn-rose btn-sm" onclick="switchMode('kelas-digital')">Buka LMS →</button>
+        </div>
+        <div class="lms-tile">
+          <div>
+            <strong>Kembali ke Materi</strong>
+            <p class="section-sub">Pelajari Podcast, Infografis &amp; Video Lumi.</p>
+          </div>
+          <button type="button" class="btn btn-glass btn-sm" onclick="switchMode('materi')">Buka Materi →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         VIEW 4: KELAS DIGITAL (GERBANG SANDI LMS)
+         ===================================================================== -->
+    <section id="view-kelas-digital" class="glass-card section-card" style="display:none;">
+      <div id="lms-gate" class="sub-card gate-box">
+        <span class="badge-rose" style="display:inline-block;margin-bottom:8px;">🔒 Akses Terbatas Kelas XII SMA</span>
+        <h2 class="font-serif" style="font-size:1.5rem;margin-bottom:6px;">Masuk Kelas Digital (LMS)</h2>
+        <p class="section-sub" style="margin-bottom:16px;">Masukkan kata sandi kelas yang diberikan Guru BK untuk membuka seluruh modul.</p>
+        <form onsubmit="unlockKelasDigital(event)" style="display:flex;flex-direction:column;gap:10px;">
+          <input id="lms-pass-input" type="password" class="form-input" placeholder="Masukkan kata sandi kelas" required />
+          <button type="submit" class="btn btn-rose">Buka Kelas Digital</button>
+        </form>
+        <p id="lms-gate-error" style="display:none;margin-top:10px;font-size:0.8rem;font-weight:700;color:#be123c;">Kata sandi tidak sesuai. Silakan coba lagi.</p>
+      </div>
+
+      <div id="lms-content" style="display:none;">
+        <div class="section-head">
+          <div>
+            <span class="badge-rose" style="display:inline-block;margin-bottom:6px;">Kelas Digital Terbuka &bull; Netlify LMS</span>
+            <h2 class="section-title">Career Journey LMS — Bimbingan &amp; Konseling Kelas XII SMA</h2>
+            <p class="section-sub">Portal LMS lengkap (Login Siswa &amp; Guru BK, 4 Media Digital + Lumi, Diskusi, Kuis, Project, Latihan Soal &amp; Rekap Sheets) ditampilkan langsung di tab ini.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <a href="https://6b297d858129504e7cb060df--jocular-babka-b20635.netlify.app/" target="_blank" rel="noopener noreferrer" class="btn btn-rose btn-sm">Buka LMS di Tab Baru ↗</a>
+            <button type="button" class="btn btn-glass btn-sm" onclick="reloadEmbeddedLms()">↻ Muat Ulang LMS</button>
+            <button type="button" class="btn btn-glass btn-sm" onclick="lockKelasDigital()">🔒 Kunci Kembali</button>
+          </div>
+        </div>
+
+        <div class="sub-card" style="padding:10px;background:rgba(255,255,255,0.94);">
+          <div style="position:relative;width:100%;min-height:760px;height:78vh;border-radius:18px;overflow:hidden;border:1.5px solid rgba(124,58,237,0.16);background:#F4F8FD;">
+            <iframe id="embedded-lms-frame"
+              src="https://6b297d858129504e7cb060df--jocular-babka-b20635.netlify.app/"
+              title="Career Journey LMS — Bimbingan & Konseling Kelas XII SMA"
+              style="position:absolute;inset:0;width:100%;height:100%;border:0;"
+              allow="fullscreen"
+              loading="lazy"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         VIEW 5: CBT CAREER GUIDANCE (PANDUAN SEB)
+         ===================================================================== -->
+    <section id="view-cbt" class="glass-card section-card" style="display:none;">
+      <div class="section-head">
+        <div>
+          <span class="badge-rose" style="display:inline-block;margin-bottom:6px;">Safe Exam Browser (SEB)</span>
+          <h2 class="section-title">CBT Career Guidance — Panduan &amp; Akses Ujian</h2>
+          <p class="section-sub">Halaman ini khusus untuk tutorial &amp; peluncuran CBT. Soal ujian resmi dijalankan melalui file <code>.seb</code>.</p>
+        </div>
+        <a href="https://hilarious-tiramisu-f82237.netlify.app/" target="_blank" rel="noopener noreferrer" class="btn btn-rose btn-sm">Buka Portal CBT ↗</a>
+      </div>
+
+      <div class="step-grid-3">
+        <div class="sub-card"><strong>1. Install SEB</strong><p class="section-sub">Pastikan Safe Exam Browser terpasang di perangkat.</p></div>
+        <div class="sub-card">
+          <strong>2. Buka File .seb</strong>
+          <p class="section-sub">Klik ganda file <code>CBT Pengenalan Karier Donald Super SEB.seb</code> dari Guru BK.</p>
+          <button type="button" class="btn btn-rose btn-sm" style="margin-top:10px;" onclick="downloadCbtSebFile()">⬇ Unduh File .seb</button>
+        </div>
+        <div class="sub-card"><strong>3. Kerjakan Ujian</strong><p class="section-sub">Selesaikan soal lalu keluar dengan sandi pengawas.</p></div>
+      </div>
+
+      <div class="code-box">Start URL : https://hilarious-tiramisu-f82237.netlify.app/
+Quit Key : Ctrl + Q (gunakan sandi yang diberikan Guru BK)</div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="glass-card site-footer">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;font-size:0.8rem;color:var(--ink-muted);">
+      <div><strong class="brand-name" style="font-size:1.25rem;color:var(--ink);">My Career Journey</strong> &bull; Ni Ketut Vera Wulanprataminingsih</div>
+      <button type="button" class="btn btn-glass btn-sm" onclick="confirmResetProgress()">Reset Progres Materi</button>
+    </div>
+  </footer>
+
+  <!-- Floating Bottom Dock -->
+  <nav class="bottom-dock" aria-label="Navigasi Bawah">
+    <button type="button" class="dock-item" onclick="switchMode('beranda')">🏠 <span class="dock-lbl">Beranda</span></button>
+    <button type="button" class="dock-item" onclick="switchMode('materi')">📖 <span class="dock-lbl">Materi</span></button>
+    <button type="button" class="dock-item dock-center-cta" onclick="switchMode('game')" title="Buka Game Kuis Interaktif">🎮</button>
+    <button type="button" class="dock-item" onclick="switchMode('kelas-digital')">🔒 <span class="dock-lbl">LMS</span></button>
+    <button type="button" class="dock-item" onclick="switchMode('cbt')">📝 <span class="dock-lbl">CBT</span></button>
+  </nav>
+
+  <script>
+    const LS_PROG = 'mcj_pastel_progress_v2';
+    const LS_LMS_UNLOCK = 'mcj_lms_unlocked_v1';
+    const LMS_NETLIFY_URL = 'https://6b297d858129504e7cb060df--jocular-babka-b20635.netlify.app/';
+    const CBT_SEB_FILENAME = 'CBT Pengenalan Karier Donald Super SEB.seb';
+    const CBT_SEB_TOKEN = "pwcc Pt6\\ (q19ny &&bu _{45 agRF Ce*~ eA}{ \"y'@ 07;~ E<4. G#L  .QG  ymz3z* pB-t Q]1V tqQ8 XZ435 n6}C T _NH 'gS` dK+~ 4|1_ _$HjCA /V`9 .%XU VII/ fm=\"- <e{\\ HL.\"Y 5uCRb PzK+33/ s[Yf a}|3# :=&g <[JF0lG r~ib 4?s?Q *%Y2oZ!x _{i^bG|L6 >sQe -P91F7Y r~$N.x pbUk i-tVR";
+    let doneSet = new Set();
+    let wasUnlocked = false;
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(LS_PROG);
+        const arr = raw ? JSON.parse(raw) : [];
+        if (Array.isArray(arr)) {
+          doneSet = new Set(arr.map(n => Number(n)).filter(n => n >= 1 && n <= 3));
+        }
+      } catch (e) {
+        doneSet = new Set();
+      }
+      wasUnlocked = doneSet.size === 3;
+      updateUI(false);
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(LS_PROG, JSON.stringify(Array.from(doneSet)));
+      } catch (e) {}
+    }
+
+    function toggleMateriDone(n) {
+      const idx = Number(n);
+      if (doneSet.has(idx)) doneSet.delete(idx);
+      else doneSet.add(idx);
+      saveProgress();
+      updateUI(true);
+    }
+
+    function switchMode(mode) {
+      const views = {
+        beranda: document.getElementById('view-beranda'),
+        materi: document.getElementById('view-materi'),
+        game: document.getElementById('view-game'),
+        'kelas-digital': document.getElementById('view-kelas-digital'),
+        cbt: document.getElementById('view-cbt')
+      };
+
+      Object.keys(views).forEach(k => {
+        const el = views[k];
+        if (!el) return;
+        if (k === mode) {
+          el.style.display = k === 'beranda' ? 'grid' : 'flex';
+          if (k === 'materi' || k === 'game' || k === 'kelas-digital' || k === 'cbt') {
+            el.style.flexDirection = 'column';
+          }
+        } else {
+          el.style.display = 'none';
+        }
+      });
+
+      document.querySelectorAll('.mode-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.id === `tab-${mode}`);
+      });
+
+      if (mode === 'kelas-digital') syncLmsGateUI();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleTPACK() {
+      const body = document.getElementById('tpack-body');
+      const sign = document.getElementById('tpack-sign');
+      if (!body) return;
+      const isOpen = body.classList.toggle('open');
+      if (sign) sign.textContent = isOpen ? '−' : '+';
+    }
+
+    function openNavDrawer() {
+      const bd = document.getElementById('drawer-backdrop');
+      const dr = document.getElementById('nav-drawer');
+      if (bd) bd.classList.add('open');
+      if (dr) dr.classList.add('open');
+    }
+
+    function closeNavDrawer() {
+      const bd = document.getElementById('drawer-backdrop');
+      const dr = document.getElementById('nav-drawer');
+      if (bd) bd.classList.remove('open');
+      if (dr) dr.classList.remove('open');
+    }
+
+    function escapeXmlCbt(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&apos;');
+    }
+
+    function downloadCbtSebFile() {
+      try {
+        const startUrl = 'https://hilarious-tiramisu-f82237.netlify.app/';
+        const plistXml = `<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>originatorVersion</key>
+  <string>SEB_WIN_3.x_CareerJourney</string>
+  <key>startURL</key>
+  <string>${escapeXmlCbt(startUrl)}</string>
+  <key>sendBrowserExamKey</key>
+  <true/>
+  <key>browserWindowAllowReload</key>
+  <true/>
+  <key>showTaskBar</key>
+  <true/>
+  <key>enableQuitButton</key>
+  <true/>
+  <key>examTitle</key>
+  <string>CBT Pengenalan Karier Donald Super</string>
+  <key>accessTokenHint</key>
+  <string>${escapeXmlCbt(CBT_SEB_TOKEN)}</string>
+</dict>
+</plist>`;
+        const blob = new Blob([plistXml], { type: 'application/seb;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = CBT_SEB_FILENAME;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast(`Dokumen "${CBT_SEB_FILENAME}" berhasil diunduh.`);
+      } catch (err) {
+        showToast('Gagal mengunduh file .seb.');
+      }
+    }
+
+    function markAllMateriDone() {
+      doneSet = new Set([1, 2, 3]);
+      saveProgress();
+      updateUI(true);
+    }
+
+    function handleQuizLaunchClick(e) {
+      if (doneSet.size < 3) {
+        if (e) e.preventDefault();
+        showToast('Selesaikan dulu Materi 01–03 (atau klik "Tandai Semua Materi Selesai") untuk membuka Career Mission.');
+        return false;
+      }
+      return true;
+    }
+
+    function updateUI(notifyUnlock) {
+      const cnt = doneSet.size;
+      const allDone = cnt === 3;
+      const pct = Math.round((cnt / 3) * 100);
+
+      const heroTxt = document.getElementById('hero-prog-text');
+      const heroBar = document.getElementById('hero-prog-bar');
+      const homeTxt = document.getElementById('home-prog-text');
+      const homeBar = document.getElementById('home-prog-bar');
+      if (heroTxt) heroTxt.textContent = `${cnt} / 3 Materi Selesai`;
+      if (heroBar) heroBar.style.width = `${pct}%`;
+      if (homeTxt) homeTxt.textContent = `${cnt} / 3 Materi`;
+      if (homeBar) homeBar.style.width = `${pct}%`;
+
+      const titles = { 1: 'Materi 01: Tokoh Donald Super', 2: 'Materi 02: Konsep Diri & Eksplorasi', 3: 'Materi 03: Konsep Diri & Pilihan Karier' };
+      for (let i = 1; i <= 3; i++) {
+        const ok = doneSet.has(i);
+        const pin = document.getElementById(`pin-${i}`);
+        const pinNum = document.getElementById(`pin-num-${i}`);
+        const plan = document.getElementById(`plan-${i}`);
+        const btn = document.getElementById(`btn-done-${i}`);
+        const pRow = document.getElementById(`prereq-row-${i}`);
+        const pTxt = document.getElementById(`prereq-txt-${i}`);
+        if (pin) pin.classList.toggle('is-done', ok);
+        if (pinNum) pinNum.textContent = ok ? '✓' : `0${i}`;
+        if (plan) plan.classList.toggle('done', ok);
+        if (btn) {
+          btn.classList.toggle('is-done', ok);
+          btn.textContent = ok ? 'Sudah Selesai ✓' : (i === 2 ? 'Tandai Sudah Dipelajari' : 'Tandai Sudah Menonton');
+        }
+        if (pRow) pRow.classList.toggle('done', ok);
+        if (pTxt) pTxt.textContent = `${ok ? '✓' : '○'} ${titles[i]}`;
+      }
+
+      const pin4 = document.getElementById('pin-4');
+      const plan4 = document.getElementById('plan-4');
+      if (pin4) pin4.classList.toggle('is-done', allDone);
+      if (plan4) plan4.classList.toggle('done', allDone);
+
+      const chip = document.getElementById('game-status-chip');
+      const unlockBar = document.getElementById('materi-game-unlock-bar');
+      const launchBtn = document.getElementById('btn-game-launch');
+      const tileLink = document.getElementById('tile-kuis-link');
+
+      if (chip) {
+        chip.textContent = allDone ? '✓ Terbuka (3/3)' : `${cnt}/3 Materi Dipelajari`;
+        chip.style.background = allDone ? 'var(--mint-soft)' : 'var(--amber-soft)';
+        chip.style.color = allDone ? 'var(--mint)' : 'var(--amber)';
+      }
+      if (unlockBar) unlockBar.style.display = allDone ? 'flex' : 'none';
+      if (launchBtn) {
+        launchBtn.className = allDone ? 'btn btn-rose' : 'btn btn-glass';
+        launchBtn.setAttribute('aria-disabled', String(!allDone));
+        launchBtn.textContent = allDone ? '🎯 Buka Career Mission (Tab Baru) ↗' : '🔒 Selesaikan Materi untuk Membuka Career Mission';
+      }
+      if (tileLink) {
+        tileLink.className = allDone ? 'btn btn-rose btn-sm' : 'btn btn-glass btn-sm';
+        tileLink.textContent = allDone ? 'Buka Tautan ↗' : 'Terkunci (Selesaikan Materi)';
+      }
+
+      if (allDone && !wasUnlocked && notifyUnlock) {
+        wasUnlocked = true;
+        showToast('✓ Materi selesai! Career Mission sekarang sudah terbuka.');
+      } else if (!allDone) {
+        wasUnlocked = false;
+      }
+    }
+
+    function confirmResetProgress() {
+      document.getElementById('modal-panel').innerHTML = `
+        <h3 class="font-serif" style="font-size:1.2rem;margin-bottom:8px;">Reset Progres Materi?</h3>
+        <p style="font-size:0.84rem;color:var(--ink-muted);margin-bottom:16px;">Status Materi 01–03 akan kembali ke belum selesai.</p>
+        <div style="display:flex;justify-content:flex-end;gap:8px;">
+          <button type="button" class="btn btn-glass btn-sm" onclick="document.getElementById('modal-overlay').classList.remove('open')">Batal</button>
+          <button type="button" class="btn btn-rose btn-sm" onclick="doneSet.clear();wasUnlocked=false;saveProgress();updateUI(false);document.getElementById('modal-overlay').classList.remove('open');showToast('Progres direset.');">Ya, Reset</button>
+        </div>`;
+      document.getElementById('modal-overlay').classList.add('open');
+    }
+
+    function syncLmsGateUI() {
+      let ok = false;
+      try { ok = sessionStorage.getItem(LS_LMS_UNLOCK) === '1'; } catch (e) {}
+      document.getElementById('lms-gate').style.display = ok ? 'none' : 'block';
+      document.getElementById('lms-content').style.display = ok ? 'block' : 'none';
+      if (ok) {
+        const frame = document.getElementById('embedded-lms-frame');
+        if (frame && !frame.getAttribute('src')) {
+          frame.setAttribute('src', LMS_NETLIFY_URL);
+        }
+      }
+    }
+    function reloadEmbeddedLms() {
+      const frame = document.getElementById('embedded-lms-frame');
+      if (frame) {
+        frame.src = LMS_NETLIFY_URL;
+        showToast('Memuat ulang Career Journey LMS...');
+      }
+    }
+    function unlockKelasDigital(e) {
+      e.preventDefault();
+      const val = (document.getElementById('lms-pass-input').value || '').trim();
+      const err = document.getElementById('lms-gate-error');
+      if (val === '123') {
+        try { sessionStorage.setItem(LS_LMS_UNLOCK, '1'); } catch (e2) {}
+        if (err) err.style.display = 'none';
+        syncLmsGateUI();
+        showToast('Kelas Digital terbuka! Portal LMS tampil di tab ini.');
+      } else if (err) {
+        err.style.display = 'block';
+      }
+    }
+    function lockKelasDigital() {
+      try { sessionStorage.removeItem(LS_LMS_UNLOCK); } catch (e) {}
+      syncLmsGateUI();
+    }
+
+    function showToast(msg) {
+      const wrap = document.getElementById('toast-wrap');
+      if (!wrap) return;
+      const el = document.createElement('div');
+      el.className = 'toast-msg';
+      el.textContent = String(msg || '');
+      wrap.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => el.remove(), 260);
+      }, 2800);
+    }
+
+    /* =====================================================================
+       EMBEDDED CAREER JOURNEY LMS (LOGIN SISWA & GURU BK + MODUL LENGKAP)
+       ===================================================================== */
+    const EmbeddedLMS = (() => {
+      const LS_SESS = 'mcj_emb_lms_session_v1';
+      const LS_REC = 'mcj_emb_lms_records_v1';
+      const LS_DISC = 'mcj_emb_lms_discussions_v1';
+
+      const TOPICS = [
+        { id: 't1', title: 'Topik 1: Konsep Diri dalam Pilihan Karier', prompt: 'Mengapa mengenal minat, kemampuan, dan nilai diri penting sebelum memilih jurusan/karier?' },
+        { id: 't2', title: 'Topik 2: Tantangan Tahap Eksplorasi (15–24 Tahun)', prompt: 'Aktivitas eksplorasi apa yang paling membantumu mengurangi kebingungan?' },
+        { id: 't3', title: 'Topik 3: Menyelaraskan Harapan Diri & Orang Tua', prompt: 'Bagaimana caramu berdiskusi bila pilihan kariermu berbeda dengan harapan keluarga?' }
+      ];
+
+      const QUIZ = [
+        { q: 'Tokoh teori perkembangan karier Life-Span & Life-Space adalah ...', opts: ['Donald E. Super', 'John Holland', 'Carl Rogers'], ans: 0 },
+        { q: 'Tahap eksplorasi (Exploration) umumnya berada pada usia ...', opts: ['0–14 tahun', '15–24 tahun', '45–64 tahun'], ans: 1 },
+        { q: 'Komponen utama konsep diri menurut Donald Super meliputi ...', opts: ['Minat, kemampuan, nilai diri & harapan', 'Gaji awal saja', 'Lokasi rumah'], ans: 0 },
+        { q: 'Konsep Life-Space menjelaskan tentang ...', opts: ['Berbagai peran kehidupan', 'Jam kerja lembur', 'Biaya kuliah'], ans: 0 },
+        { q: 'Menyusun rencana 6–12 bulan ke depan termasuk bagian dari ...', opts: ['Kematangan & perencanaan karier', 'Penundaan', 'Pelepasan'], ans: 0 }
+      ];
+
+      const PROJ_KEYS = ['Minat Utama', 'Kemampuan', 'Nilai Diri', 'Harapan', 'Jalur Pasca-SMA', 'Target Karier', 'Langkah Konkret', 'Refleksi Diri'];
+
+      const EVAL_PG = [
+        { q: 'Life-Span berarti perkembangan karier berlangsung ...', opts: ['Sepanjang hayat', 'Hanya saat lulus SMA', 'Hanya saat pensiun'], ans: 0 },
+        { q: 'Nilai diri yang menonjol saat membantu teman belajar adalah ...', opts: ['Kepedulian & empati', 'Persaingan ketat', 'Kemewahan'], ans: 0 },
+        { q: 'Peran sebagai anak, pelajar, dan anggota organisasi termasuk ...', opts: ['Life-Space', 'Disengagement', 'Fantasi'], ans: 0 },
+        { q: 'Contoh eksplorasi karier yang tepat bagi kelas XII adalah ...', opts: ['Riset jurusan & konsultasi Guru BK', 'Mengabaikan info kampus', 'Meniru tanpa alasan'], ans: 0 },
+        { q: 'Keselarasan konsep diri dan karier berdampak pada ...', opts: ['Motivasi & kepuasan karier', 'Kebingungan', 'Keterpaksaan'], ans: 0 }
+      ];
+
+      const st = {
+        roleTab: 'siswa',
+        session: null,
+        lmsTab: 'media', // media | aktivitas | latihan | guru
+        lumiSec: 0,
+        lumiRunning: false,
+        lumiTimer: null,
+        quizAns: {},
+        evalAns: {},
+        evalU1: '',
+        evalU2: '',
+        proj: {}
+      };
+
+      const read = (k, fb) => { try { return JSON.parse(localStorage.getItem(k) || 'null') ?? fb; } catch (e) { return fb; } };
+      const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+      const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      const fmt = s => `${String(Math.floor(s / 60)).padStart(2, '0')}m ${String(s % 60).padStart(2, '0')}d`;
+
+      function getRecords() { const a = read(LS_REC, []); return Array.isArray(a) ? a : []; }
+      function saveRecords(a) { write(LS_REC, a); }
+      function getDisc() { const a = read(LS_DISC, []); return Array.isArray(a) ? a : []; }
+      function saveDisc(a) { write(LS_DISC, a); }
+
+      function ensureRec() {
+        if (!st.session || st.session.role !== 'siswa') return null;
+        const key = `${st.session.nama}|${st.session.absen}|${st.session.kelas}`.toLowerCase();
+        const list = getRecords();
+        let r = list.find(x => x.key === key);
+        if (!r) {
+          r = { key, nama: st.session.nama, absen: st.session.absen, kelas: st.session.kelas, diskusi: 0, kuis: 0, project: 0, latihan: 0, lumiSec: 0, ringkasan: '-', uraian: '-', waktu: new Date().toLocaleString('id-ID') };
+          list.unshift(r);
+          saveRecords(list);
+        }
+        return r;
+      }
+
+      function upsertRec(r) {
+        r.nilaiAkhir = Math.round(((r.diskusi + r.kuis + r.project + r.latihan) / 4) * 10) / 10;
+        r.waktu = new Date().toLocaleString('id-ID');
+        const list = getRecords();
+        const i = list.findIndex(x => x.key === r.key);
+        if (i >= 0) list[i] = r; else list.unshift(r);
+        saveRecords(list);
+      }
+
+      function startTimer() {
+        if (st.lumiTimer) return;
+        st.lumiTimer = setInterval(() => {
+          if (!st.lumiRunning || document.hidden) return;
+          st.lumiSec++;
+          const el = document.getElementById('emb-lumi-timer');
+          if (el) el.textContent = fmt(st.lumiSec);
+          const r = ensureRec();
+          if (r) { r.lumiSec = st.lumiSec; upsertRec(r); }
+        }, 1000);
+      }
+
+      function renderLogin() {
+        const isS = st.roleTab === 'siswa';
+        return `
+          <div style="max-width:500px;margin:0 auto;">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;">
+              <button type="button" class="btn ${isS ? 'btn-rose' : 'btn-glass'} btn-sm" onclick="EmbeddedLMS.setRoleTab('siswa')">Login Siswa</button>
+              <button type="button" class="btn ${!isS ? 'btn-rose' : 'btn-glass'} btn-sm" onclick="EmbeddedLMS.setRoleTab('guru')">Login Guru BK</button>
+            </div>
+            ${isS ? `
+              <form onsubmit="EmbeddedLMS.loginSiswa(event)" style="display:flex;flex-direction:column;gap:10px;">
+                <input id="emb-nama" class="form-input" placeholder="Nama Lengkap Siswa" required />
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                  <input id="emb-absen" class="form-input" placeholder="NIS / No. Absen" required />
+                  <input id="emb-kelas" class="form-input" placeholder="Kelas (cth: XII MIPA 1)" required />
+                </div>
+                <button type="submit" class="btn btn-rose">Masuk LMS sebagai Siswa →</button>
+              </form>
+            ` : `
+              <form onsubmit="EmbeddedLMS.loginGuru(event)" style="display:flex;flex-direction:column;gap:10px;">
+                <input id="emb-guser" class="form-input" placeholder="Username Guru BK" required />
+                <input id="emb-gpass" type="password" class="form-input" placeholder="Password Guru BK" required />
+                <button type="submit" class="btn btn-rose">Masuk Dashboard Guru BK →</button>
+              </form>
+            `}
+          </div>`;
+      }
+
+      function renderGuru() {
+        const recs = getRecords();
+        const discs = getDisc();
+        return `
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;">
+            <div><strong>Dashboard Guru BK</strong> &bull; ${recs.length} siswa tercatat</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-glass btn-sm" onclick="EmbeddedLMS.exportXls()">Unduh Excel (.xls)</button>
+              <button type="button" class="btn btn-glass btn-sm" onclick="EmbeddedLMS.logout()">Keluar</button>
+            </div>
+          </div>
+          <div style="overflow-x:auto;margin-bottom:14px;">
+            <table class="tpack-table">
+              <thead><tr><th>Nama</th><th>Kelas</th><th>Diskusi</th><th>Kuis</th><th>Project</th><th>Latihan</th><th>Akhir</th><th>Time Lumi</th></tr></thead>
+              <tbody>${recs.length ? recs.map(r => `<tr><td>${esc(r.nama)}</td><td>${esc(r.kelas)}</td><td>${r.diskusi}</td><td>${r.kuis}</td><td>${r.project}</td><td>${r.latihan}</td><td><strong>${r.nilaiAkhir ?? 0}</strong></td><td>${fmt(r.lumiSec || 0)}</td></tr>`).join('') : '<tr><td colspan="8">Belum ada data siswa.</td></tr>'}</tbody>
+            </table>
+          </div>
+          <div class="summary-box"><strong>Moderasi Diskusi (${discs.length} kiriman):</strong> ${discs.map(d => `<div style="margin-top:6px;">• <b>${esc(d.nama)}</b>: ${esc(d.text)}</div>`).join('') || 'Belum ada diskusi.'}</div>`;
+      }
+
+      function renderSiswa() {
+        const r = ensureRec();
+        const t = st.lmsTab;
+        return `
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;">
+            <div style="font-size:0.84rem;"><strong>${esc(st.session.nama)}</strong> (${esc(st.session.kelas)}) &bull; Nilai Akhir: <b>${r.nilaiAkhir ?? 0}/100</b></div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="btn ${t === 'media' ? 'btn-rose' : 'btn-glass'} btn-sm" onclick="EmbeddedLMS.setTab('media')">4 Media &amp; Lumi</button>
+              <button type="button" class="btn ${t === 'aktivitas' ? 'btn-rose' : 'btn-glass'} btn-sm" onclick="EmbeddedLMS.setTab('aktivitas')">Diskusi, Kuis &amp; Project</button>
+              <button type="button" class="btn ${t === 'latihan' ? 'btn-rose' : 'btn-glass'} btn-sm" onclick="EmbeddedLMS.setTab('latihan')">Latihan Soal</button>
+              <button type="button" class="btn btn-glass btn-sm" onclick="EmbeddedLMS.logout()">Keluar</button>
+            </div>
+          </div>
+          ${t === 'media' ? `
+            <div class="lms-grid" style="margin-top:0;margin-bottom:14px;">
+              <div class="lms-tile"><div><strong>01. Podcast</strong><p class="section-sub">Tokoh Donald E. Super</p></div><a href="https://youtu.be/yTQ5KyHWLis?si=_QpTt0uJbaF1HyqK" target="_blank" class="btn btn-rose btn-sm">Buka ↗</a></div>
+              <div class="lms-tile"><div><strong>02. Infografis</strong><p class="section-sub">Konsep Diri &amp; Eksplorasi</p></div><a href="infografis_interaktif_karier.html" target="_blank" class="btn btn-rose btn-sm">Buka ↗</a></div>
+              <div class="lms-tile"><div><strong>04. Career Mission</strong><p class="section-sub">Simulasi Eksplorasi</p></div><a href="https://share.gemini.google/ywynpd6fUcpj" target="_blank" class="btn btn-rose btn-sm">Buka ↗</a></div>
+            </div>
+            <div class="summary-box">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+                <div><strong>03. Video Interaktif Lumi (7TPhMg)</strong> — Time Spent: <b id="emb-lumi-timer">${fmt(st.lumiSec)}</b></div>
+                <div style="display:flex;gap:8px;">
+                  <button type="button" class="btn btn-rose btn-sm" onclick="EmbeddedLMS.toggleTimer()">${st.lumiRunning ? '⏸ Jeda Timer' : '▶ Mulai Timer'}</button>
+                  <a href="https://app.lumi.education/run/7TPhMg" target="_blank" class="btn btn-glass btn-sm">Buka Lumi ↗</a>
+                </div>
+              </div>
+            </div>` : t === 'aktivitas' ? `
+            <div style="display:flex;flex-direction:column;gap:14px;">
+              <div class="sub-card">
+                <strong>Ruang Diskusi (Skor: ${r.diskusi}/100)</strong>
+                ${TOPICS.map(tp => `<div style="margin-top:8px;"><div style="font-size:0.82rem;font-weight:700;">${esc(tp.title)}</div><div style="display:flex;gap:8px;margin-top:4px;"><input id="emb-d-${tp.id}" class="form-input" placeholder="${esc(tp.prompt)}" /><button type="button" class="btn btn-rose btn-sm" onclick="EmbeddedLMS.sendDisc('${tp.id}')">Kirim</button></div></div>`).join('')}
+              </div>
+              <div class="sub-card">
+                <strong>Kuis Formatif 5 Soal (Skor: ${r.kuis}/100)</strong>
+                ${QUIZ.map((q, i) => `<div style="margin-top:8px;"><div style="font-size:0.82rem;font-weight:700;">${i + 1}. ${esc(q.q)}</div><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;">${q.opts.map((o, oi) => `<label class="quiz-option"><input type="radio" name="eq${i}" ${st.quizAns[i] === oi ? 'checked' : ''} onchange="EmbeddedLMS.setQ(${i},${oi})" /> ${esc(o)}</label>`).join('')}</div></div>`).join('')}
+                <button type="button" class="btn btn-rose btn-sm" style="margin-top:10px;" onclick="EmbeddedLMS.submitQuiz()">Kirim Kuis Formatif</button>
+              </div>
+              <div class="sub-card">
+                <strong>Project Peta Rencana Karierku — 8 Poin (Skor: ${r.project}/100)</strong>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:8px;">
+                  ${PROJ_KEYS.map(k => `<input class="form-input" placeholder="${k}" value="${esc(st.proj[k] || '')}" oninput="EmbeddedLMS.setProj('${k}',this.value)" />`).join('')}
+                </div>
+                <button type="button" class="btn btn-rose btn-sm" style="margin-top:10px;" onclick="EmbeddedLMS.saveProj()">Simpan Project</button>
+              </div>
+            </div>` : `
+            <div class="sub-card">
+              <strong>Latihan Soal LMS: 5 PG (70 Poin) + 2 Uraian (30 Poin) — Skor: ${r.latihan}/100</strong>
+              ${EVAL_PG.map((q, i) => `<div style="margin-top:10px;"><div style="font-size:0.82rem;font-weight:700;">${i + 1}. ${esc(q.q)}</div><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;">${q.opts.map((o, oi) => `<label class="quiz-option"><input type="radio" name="ev${i}" ${st.evalAns[i] === oi ? 'checked' : ''} onchange="EmbeddedLMS.setEv(${i},${oi})" /> ${esc(o)}</label>`).join('')}</div></div>`).join('')}
+              <input class="form-input" style="margin-top:10px;" placeholder="Uraian 1: Perbedaan Life-Span & Life-Space" value="${esc(st.evalU1)}" oninput="EmbeddedLMS.setU(1,this.value)" />
+              <input class="form-input" style="margin-top:8px;" placeholder="Uraian 2: Contoh pilihan jurusan sesuai konsep diri" value="${esc(st.evalU2)}" oninput="EmbeddedLMS.setU(2,this.value)" />
+              <button type="button" class="btn btn-rose btn-sm" style="margin-top:10px;" onclick="EmbeddedLMS.submitEval()">Kirim Latihan Soal</button>
+            </div>`}`;
+      }
+
+      function render() {
+        const root = document.getElementById('embedded-lms-root');
+        if (!root) return;
+        if (!st.session) root.innerHTML = renderLogin();
+        else if (st.session.role === 'guru') root.innerHTML = renderGuru();
+        else root.innerHTML = renderSiswa();
+      }
+
+      return {
+        render,
+        setRoleTab(t) { st.roleTab = t; render(); },
+        setTab(t) { st.lmsTab = t; render(); },
+        loginSiswa(e) {
+          e.preventDefault();
+          st.session = { role: 'siswa', nama: document.getElementById('emb-nama').value.trim(), absen: document.getElementById('emb-absen').value.trim(), kelas: document.getElementById('emb-kelas').value.trim() };
+          write(LS_SESS, st.session);
+          const r = ensureRec(); st.lumiSec = Number(r.lumiSec || 0); st.lmsTab = 'media';
+          startTimer(); render(); showToast(`Login LMS Siswa: ${st.session.nama}`);
+        },
+        loginGuru(e) {
+          e.preventDefault();
+          if (document.getElementById('emb-guser').value.trim() === 'gurubk' && document.getElementById('emb-gpass').value === 'karier123') {
+            st.session = { role: 'guru', nama: 'Guru BK' }; write(LS_SESS, st.session); render(); showToast('Login LMS Guru BK berhasil.');
+          } else showToast('Username atau password Guru BK tidak sesuai.');
+        },
+        logout() { st.lumiRunning = false; st.session = null; localStorage.removeItem(LS_SESS); render(); },
+        toggleTimer() { st.lumiRunning = !st.lumiRunning; startTimer(); render(); },
+        sendDisc(id) {
+          const inp = document.getElementById(`emb-d-${id}`);
+          const txt = (inp?.value || '').trim(); if (!txt) return;
+          const list = getDisc(); list.unshift({ id, nama: st.session.nama, text: txt }); saveDisc(list);
+          const r = ensureRec(); const used = new Set(list.filter(x => x.nama === st.session.nama).map(x => x.id)).size;
+          r.diskusi = Math.min(100, used * 34); upsertRec(r); render(); showToast('Pendapat diskusi tersimpan.');
+        },
+        setQ(i, oi) { st.quizAns[i] = oi; },
+        submitQuiz() {
+          let b = 0; QUIZ.forEach((q, i) => { if (st.quizAns[i] === q.ans) b++; });
+          const r = ensureRec(); r.kuis = b * 20; upsertRec(r); render(); showToast(`Kuis Formatif: ${r.kuis}/100`);
+        },
+        setProj(k, v) { st.proj[k] = v; },
+        saveProj() {
+          const filled = PROJ_KEYS.filter(k => (st.proj[k] || '').trim().length >= 2).length;
+          const r = ensureRec(); r.project = Math.round((filled / 8) * 100); r.ringkasan = PROJ_KEYS.filter(k => st.proj[k]).map(k => `${k}: ${st.proj[k]}`).join(' | ') || '-';
+          upsertRec(r); render(); showToast(`Project tersimpan (${r.project}/100).`);
+        },
+        setEv(i, oi) { st.evalAns[i] = oi; },
+        setU(n, v) { if (n === 1) st.evalU1 = v; else st.evalU2 = v; },
+        submitEval() {
+          let b = 0; EVAL_PG.forEach((q, i) => { if (st.evalAns[i] === q.ans) b++; });
+          const u = (st.evalU1.trim().length >= 8 ? 15 : 0) + (st.evalU2.trim().length >= 8 ? 15 : 0);
+          const r = ensureRec(); r.latihan = Math.min(100, b * 14 + u); r.uraian = `U1: ${st.evalU1} | U2: ${st.evalU2}`;
+          upsertRec(r); render(); showToast(`Latihan Soal tersimpan (${r.latihan}/100).`);
+        },
+        exportXls() {
+          const rows = getRecords().map((r, i) => `<tr><td>${i + 1}</td><td>${esc(r.nama)}</td><td>${esc(r.kelas)}</td><td>${r.diskusi}</td><td>${r.kuis}</td><td>${r.project}</td><td>${r.latihan}</td><td>${r.nilaiAkhir ?? 0}</td><td>${fmt(r.lumiSec || 0)}</td></tr>`).join('');
+          const blob = new Blob([`\uFEFF<table border="1"><tr><th>No</th><th>Nama</th><th>Kelas</th><th>Diskusi</th><th>Kuis</th><th>Project</th><th>Latihan</th><th>Akhir</th><th>Time Lumi</th></tr>${rows}</table>`], { type: 'application/vnd.ms-excel' });
+          const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'Rekap_LMS_Karier.xls'; a.click();
+        }
+      };
+    })();
+
+    const ANSWER_KEY = { q1: 'B', q2: 'B', q3: 'A', q4: 'A' };
+    function submitLatihanMateri(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      let benar = 0;
+      Object.keys(ANSWER_KEY).forEach(k => { if (fd.get(k) === ANSWER_KEY[k]) benar++; });
+      const skor = Math.round((benar / 4) * 100);
+      const badge = document.getElementById('latihan-score-badge');
+      const fb = document.getElementById('latihan-feedback');
+      if (badge) badge.textContent = `Skor: ${skor} (${benar}/4 Benar)`;
+      if (fb) {
+        fb.style.display = 'block';
+        fb.innerHTML = `<strong>Hasil Latihan: ${skor}/100</strong> — Kunci: 1.B (Donald E. Super), 2.B (15–24 tahun), 3.A (Berbagai peran kehidupan), 4.A (Konsep diri).`;
+      }
+      showToast(`Latihan selesai! Skor Anda: ${skor}/100`);
+    }
+    function resetLatihanMateri() {
+      const form = document.getElementById('form-latihan-materi');
+      if (form) form.reset();
+      const badge = document.getElementById('latihan-score-badge');
+      const fb = document.getElementById('latihan-feedback');
+      if (badge) badge.textContent = 'Skor: Belum Dikirim';
+      if (fb) fb.style.display = 'none';
+    }
+
+    const StudyMusicPlayer = (() => {
+      const tracks = [
+        { name: '1. Lofi Study Breeze', interval: 1050, type: 'triangle', chords: [[261.63, 329.63, 392.00], [220.00, 261.63, 329.63], [174.61, 220.00, 261.63]] },
+        { name: '2. Soft Pastel Piano', interval: 680, type: 'sine', notes: [261.63, 329.63, 392.00, 523.25, 440.00, 392.00] },
+        { name: '3. Calm Kalimba', interval: 520, type: 'sine', notes: [392.00, 440.00, 523.25, 659.25, 523.25] }
+      ];
+      let ctx = null, gain = null, timer = null, playing = false, idx = 0, step = 0, vol = 0.6, mode = 'synth', mp3Name = '';
+      const audioEl = new Audio(); audioEl.loop = true;
+
+      function ensureCtx() {
+        if (!ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return false;
+          ctx = new AC(); gain = ctx.createGain(); gain.gain.value = vol * 0.1; gain.connect(ctx.destination);
+        }
+        if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+        return true;
+      }
+      function playTone(freq, dur, wave) {
+        if (!ensureCtx()) return;
+        const t = ctx.currentTime, osc = ctx.createOscillator(), g = ctx.createGain();
+        osc.type = wave; osc.frequency.setValueAtTime(freq, t);
+        g.gain.setValueAtTime(0.001, t); g.gain.exponentialRampToValueAtTime(0.4, t + 0.05); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+        osc.connect(g); g.connect(gain); osc.start(t); osc.stop(t + dur + 0.04);
+      }
+      function tick() {
+        const tr = tracks[idx];
+        if (tr.chords) tr.chords[step % tr.chords.length].forEach((f, i) => setTimeout(() => playTone(f, 0.9, tr.type), i * 45));
+        else playTone(tr.notes[step % tr.notes.length], 0.55, tr.type);
+        step++;
+      }
+      function stop() { if (timer) { clearInterval(timer); timer = null; } audioEl.pause(); playing = false; }
+      function start() {
+        playing = true;
+        if (mode === 'mp3') { audioEl.volume = vol; audioEl.play().catch(() => {}); }
+        else { tick(); timer = setInterval(tick, tracks[idx].interval); }
+      }
+      function sync() {
+        const trackNameEl = document.getElementById('music-track-name');
+        const trackStatusEl = document.getElementById('music-track-status');
+        const playBtnEl = document.getElementById('music-play-btn');
+        const eqEl = document.getElementById('music-eq');
+        const headerMusicBtn = document.getElementById('btn-header-music');
+        if (trackNameEl) trackNameEl.textContent = mode === 'mp3' ? mp3Name : tracks[idx].name;
+        if (trackStatusEl) trackStatusEl.textContent = playing ? 'Sedang diputar' : 'Jeda • Klik Play';
+        if (playBtnEl) playBtnEl.textContent = playing ? '⏸' : '▶';
+        if (eqEl) eqEl.classList.toggle('playing', playing);
+        if (headerMusicBtn) headerMusicBtn.classList.toggle('is-playing', playing);
+      }
+      return {
+        toggle: () => { playing ? stop() : start(); sync(); return playing; },
+        next: () => { mode = 'synth'; idx = (idx + 1) % tracks.length; step = 0; if (playing) { stop(); start(); } sync(); },
+        prev: () => { mode = 'synth'; idx = (idx - 1 + tracks.length) % tracks.length; step = 0; if (playing) { stop(); start(); } sync(); },
+        setVolume: v => { vol = Number(v); if (gain) gain.gain.value = vol * 0.1; audioEl.volume = vol; },
+        loadMP3: f => { stop(); mode = 'mp3'; mp3Name = '🎵 ' + f.name; audioEl.src = URL.createObjectURL(f); start(); sync(); }
+      };
+    })();
+    function toggleStudyMusic() { showToast(StudyMusicPlayer.toggle() ? 'Musik belajar dinyalakan.' : 'Musik belajar dijeda.'); }
+    function nextStudyTrack() { StudyMusicPlayer.next(); }
+    function prevStudyTrack() { StudyMusicPlayer.prev(); }
+    function setMusicVolume(v) { StudyMusicPlayer.setVolume(v); }
+    function loadCustomMP3(inp) { const f = inp.files && inp.files[0]; if (f) { StudyMusicPlayer.loadMP3(f); showToast(`Memutar "${f.name}".`); } }
+
+    window.onload = function () {
+      loadProgress();
+      syncLmsGateUI();
+      switchMode('beranda');
+    };
+  </script>
+</body>
+</html>
